@@ -17,7 +17,7 @@ jobs:
 
       - name: Compile static binary
         run: |
-          make CC="musl-gcc -static"
+          make CC=musl-gcc LDFLAGS=-static
           strip bin/vlmcsd bin/vlmcs
 
       - name: Upload Artifact
