@@ -5,19 +5,19 @@ on:
 
 jobs:
   build-arm64-static:
-    runs-on: ubuntu-24.04-arm # 直接使用原生 ARM64 云端服务器，完美匹配 RK3588
-    container:
-      image: alpine:latest
+    runs-on: ubuntu-24.04-arm
     steps:
-      - name: Install build tools
-        run: apk add --no-cache git make gcc musl-dev
-
       - name: Checkout code
         uses: actions/checkout@v4
 
+      - name: Install musl tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y musl-tools make binutils
+
       - name: Compile static binary
         run: |
-          make CC="gcc -static"
+          make CC="musl-gcc -static"
           strip bin/vlmcsd bin/vlmcs
 
       - name: Upload Artifact
